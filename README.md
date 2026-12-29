@@ -83,9 +83,9 @@ flowchart LR
 | `GET /api/resources/{id}/availability?date=` | Everyone | Slots for a day |
 | `POST /api/resources`, `PUT /{id}` | Admin | Manage resources |
 | `POST /api/bookings` | Signed in | Book |
-| `GET /api/bookings`, `/{id}` | Signed in | Own bookings |
+| `GET /api/bookings?status=`, `/{id}` | Signed in | Own bookings, optionally only `Active` or `Cancelled` |
 | `POST /api/bookings/{id}/cancel` | Owner, admin | Cancel |
-| `GET /api/bookings/all` | Admin | All bookings |
+| `GET /api/bookings/all?resourceId=&status=` | Admin | All bookings |
 
 ## Known limits
 

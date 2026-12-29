@@ -46,7 +46,7 @@ public sealed class ReservationService(
     }
 
     public async Task<PageResponse<ReservationResponse>> ListAsync(
-        Guid? userId, Guid? resourceId, int page, int pageSize, CancellationToken cancellationToken)
+        Guid? userId, Guid? resourceId, ReservationStatus? status, int page, int pageSize, CancellationToken cancellationToken)
     {
         var query = db.Reservations.AsNoTracking();
         if (userId is not null)
@@ -57,6 +57,11 @@ public sealed class ReservationService(
         if (resourceId is not null)
         {
             query = query.Where(r => r.ResourceId == resourceId);
+        }
+
+        if (status is not null)
+        {
+            query = query.Where(r => r.Status == status);
         }
 
         var total = await query.CountAsync(cancellationToken);

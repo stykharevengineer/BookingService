@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Booking.Api.Auth;
 using Booking.Api.Services;
+using Booking.Domain;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Booking.Api.Endpoints;
@@ -61,14 +62,14 @@ public static class ApiEndpoints
         });
 
         group.MapGet("/", async (
-            ClaimsPrincipal user, ReservationService service, CancellationToken ct,
+            ClaimsPrincipal user, ReservationService service, CancellationToken ct, ReservationStatus? status = null,
             [Range(1, 10_000)] int page = 1, [Range(1, 100)] int pageSize = 20) =>
-            TypedResults.Ok(await service.ListAsync(CurrentUser.From(user).Id, null, page, pageSize, ct)));
+            TypedResults.Ok(await service.ListAsync(CurrentUser.From(user).Id, null, status, page, pageSize, ct)));
 
         group.MapGet("/all", async (
-            ReservationService service, CancellationToken ct, Guid? resourceId = null,
+            ReservationService service, CancellationToken ct, Guid? resourceId = null, ReservationStatus? status = null,
             [Range(1, 10_000)] int page = 1, [Range(1, 100)] int pageSize = 20) =>
-            TypedResults.Ok(await service.ListAsync(null, resourceId, page, pageSize, ct)))
+            TypedResults.Ok(await service.ListAsync(null, resourceId, status, page, pageSize, ct)))
             .RequireAuthorization(AuthExtensions.AdminPolicy);
 
         group.MapGet("/{id:guid}", async (Guid id, ClaimsPrincipal user, ReservationService service, CancellationToken ct) =>
