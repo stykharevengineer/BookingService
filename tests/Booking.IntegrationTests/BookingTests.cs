@@ -101,6 +101,23 @@ public class BookingTests(ApiFixture api)
     }
 
     [Fact]
+    public async Task Admin_can_cancel_someone_elses_booking()
+    {
+        using var owner = await api.CustomerAsync();
+        using var admin = await api.AdminAsync();
+        var resource = await api.NewResourceAsync();
+        var response = await BookAsync(owner, resource.Id, (await SlotsAsync(owner, resource.Id))[0]);
+        var booking = (await response.Content.ReadFromJsonAsync<ReservationResponse>())!;
+
+        var cancelled = await admin.PostAsync($"/api/bookings/{booking.Id}/cancel", null);
+        Assert.Equal(HttpStatusCode.OK, cancelled.StatusCode);
+
+        // The owner sees the change too.
+        var seenByOwner = await owner.GetFromJsonAsync<ReservationResponse>($"/api/bookings/{booking.Id}");
+        Assert.Equal("Cancelled", seenByOwner!.Status);
+    }
+
+    [Fact]
     public async Task Broken_rule_gives_problem_details_with_a_code()
     {
         using var customer = await api.CustomerAsync();
