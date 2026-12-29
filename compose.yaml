@@ -1,0 +1,33 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: booking
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U booking -d booking"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Database: Host=database;Database=booking;Username=booking;Password=${POSTGRES_PASSWORD};Maximum Pool Size=50
+      Jwt__Key: ${JWT_KEY:?Copy .env.example to .env first}
+      Seed__AdminEmail: ${ADMIN_EMAIL}
+      Seed__AdminPassword: ${ADMIN_PASSWORD}
+      Seed__DemoData: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  database:

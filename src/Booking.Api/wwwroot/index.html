@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking Service</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>Booking Service</h1>
+    <div id="account"></div>
+  </header>
+
+  <main>
+    <section aria-labelledby="schedule-title">
+      <div class="bar">
+        <h2 id="schedule-title">Schedule</h2>
+        <div class="days">
+          <button type="button" id="previous" aria-label="Previous day">&larr;</button>
+          <input type="date" id="date" aria-label="Date">
+          <button type="button" id="next" aria-label="Next day">&rarr;</button>
+        </div>
+        <ul class="legend">
+          <li><i class="slot"></i>Free</li>
+          <li><i class="slot mine"></i>Yours</li>
+          <li><i class="slot taken"></i>Unavailable</li>
+        </ul>
+      </div>
+      <div class="scroll"><div id="board"></div></div>
+      <p class="hint">Times are local to each resource.</p>
+    </section>
+
+    <section aria-labelledby="mine-title">
+      <h2 id="mine-title">Your bookings</h2>
+      <div id="bookings"></div>
+    </section>
+  </main>
+
+  <dialog id="sign-in" aria-labelledby="sign-in-title">
+    <form>
+      <h2 id="sign-in-title">Sign in</h2>
+      <label id="name-field" hidden>Name <input name="displayName" autocomplete="name" maxlength="100"></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="primary">Sign in</button>
+        <button type="button" id="toggle-mode">Create an account</button>
+        <button type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form>
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="primary"></button>
+        <button type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

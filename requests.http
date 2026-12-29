@@ -1,0 +1,26 @@
+@host = http://localhost:8080
+@token = paste-access-token-here
+@resourceId = 00000000-0000-0000-0000-000000000000
+
+### Sign in as the demo admin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "Admin-demo-1" }
+
+### List resources
+GET {{host}}/api/resources
+
+### Free slots for a day
+GET {{host}}/api/resources/{{resourceId}}/availability?date=2030-01-15
+
+### Book a slot
+POST {{host}}/api/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "resourceId": "{{resourceId}}", "startsAt": "2030-01-15T09:00:00+01:00", "endsAt": "2030-01-15T10:00:00+01:00" }
+
+### My bookings
+GET {{host}}/api/bookings
+Authorization: Bearer {{token}}
